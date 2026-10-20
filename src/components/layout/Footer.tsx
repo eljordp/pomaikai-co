@@ -146,6 +146,17 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Pomaika&rsquo;i Co. All rights reserved.</p>
           <p className="font-serif italic text-cream/60">Built in Hawai&rsquo;i.</p>
         </div>
+        <p className="mt-4 text-xs text-mist">
+          <a
+            href="https://jdlo.site"
+            target="_blank"
+            rel="noopener"
+            dir="ltr"
+            className="hover:text-cream transition-colors"
+          >
+            Website created by JDLO
+          </a>
+        </p>
       </div>
     </footer>
   );
