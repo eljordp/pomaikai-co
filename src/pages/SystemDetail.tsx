@@ -22,6 +22,9 @@ export default function SystemDetail() {
     return <Navigate to="/growth" replace />;
   }
 
+  // Results only render once at least one metric holds a real number (JP 10/20: no unverified figures or internal notes in public).
+  const hasResults = system.results.slots.some((slot) => !["TBD", "—", ""].includes(slot.value.trim()));
+
   return (
     <PageTransition>
       {/* HERO */}
@@ -245,15 +248,12 @@ export default function SystemDetail() {
       </Section>
 
       {/* RESULTS */}
+      {hasResults && (
       <Section eyebrow="Results" heading="What success looks like.">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-14">
           <div className="md:col-span-5">
             <p className="text-lg md:text-xl text-mist leading-[1.6] text-pretty max-w-[38ch]">
               {system.results.intro}
-            </p>
-            <p className="mt-8 text-[10px] uppercase tracking-[0.3em] text-cream/40 max-w-[38ch] leading-[1.6]">
-              Numeric results below are held as placeholders until JP verifies
-              them from production data.
             </p>
           </div>
           <div className="md:col-span-7">
@@ -284,6 +284,7 @@ export default function SystemDetail() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* SEE IT LIVE — understated footer link */}
       <section className="py-24 md:py-32 border-t hairline">
