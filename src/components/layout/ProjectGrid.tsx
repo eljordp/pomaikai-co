@@ -35,7 +35,20 @@ type Project = {
 const DEFAULT_PROJECTS: Project[] = [
   { name: "Waimea Lamb Co.", niche: "Agriculture · Storefront", href: "https://waimea-lamb-co.vercel.app", badge: "JDLO AI", image: "/portfolio/waimea-lamb.png" },
   { name: "The Sticker Smith", niche: "Print · E-Commerce", href: "https://tssprint.com", badge: "JDLO AI", image: "/portfolio/tssprint.png" },
-  { name: "Reese VIP", niche: "AI · Concierge", href: "https://reesvip.com", badge: "JDLO AI", image: "/portfolio/reesvip.png" },
+  {
+    name: "Pearls Farm Labor",
+    niche: "Agriculture · Farm Labor",
+    href: "https://www.pearlsfarminc.com",
+    badge: "JDLO AI",
+    image: "/portfolio/pearls-farm-labor.png",
+  },
+  {
+    name: "Prosperando Vineyards",
+    niche: "Wine · E-Commerce",
+    href: "https://prosperandovineyards.com",
+    badge: "JDLO AI",
+    image: "/portfolio/prosperando-vineyards.png",
+  },
 ];
 
 /** Strip protocol and trailing slash so tiles display "waimea-lamb-co.vercel.app". */
@@ -51,21 +64,27 @@ function formatDomain(url: string): string {
 export default function ProjectGrid({
   projects = DEFAULT_PROJECTS,
   bare = false,
-  separateMobileCaption = false,
+  separateMobileCaption = projects === DEFAULT_PROJECTS,
 }: {
   projects?: Project[];
   bare?: boolean;
   separateMobileCaption?: boolean;
 }) {
-  if (bare) {
-    return (
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l hairline">
-        {projects.map((p, i) => (
-          <ProjectTile key={p.name} project={p} index={i} separateMobileCaption={separateMobileCaption} />
-        ))}
-      </div>
-    );
-  }
+  const desktopColumns = projects === DEFAULT_PROJECTS ? "lg:grid-cols-2" : "lg:grid-cols-3";
+  const grid = (
+    <div className={`grid grid-cols-1 ${desktopColumns} gap-0 border-t border-l hairline`}>
+      {projects.map((project, index) => (
+        <ProjectTile
+          key={project.name}
+          project={project}
+          index={index}
+          separateMobileCaption={separateMobileCaption}
+        />
+      ))}
+    </div>
+  );
+
+  if (bare) return grid;
 
   return (
     <section className="py-32 md:py-44 border-t hairline">
@@ -81,11 +100,7 @@ export default function ProjectGrid({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l hairline">
-          {projects.map((p, i) => (
-            <ProjectTile key={p.name} project={p} index={i} separateMobileCaption={separateMobileCaption} />
-          ))}
-        </div>
+        {grid}
 
         <p className="mt-14 font-serif italic text-mist text-base md:text-lg max-w-[52ch]">
           More case studies as clients close. Pomaika&rsquo;i-built sites only —
