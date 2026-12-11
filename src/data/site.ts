@@ -55,7 +55,7 @@ export const SYSTEM_PAGES = Object.values(SYSTEMS_DATA).map(({ slug, name, pitch
   image: BRANDS.marketing.image,
 }));
 
-export function holdingMetadata(pathname: string) {
+export function holdingMetadata(pathname: string, shareOrigin = HOLDING_ORIGIN) {
   const page = [...SITE_PAGES, ...SYSTEM_PAGES].find(({ to }) => to === pathname.replace(/\/$/, ""));
   const siteName = "Pomaika'i Co";
   const title = page ? `${page.label} | ${siteName}` : `${siteName} — Build Your Business. Build Abundance.`;
@@ -63,7 +63,8 @@ export function holdingMetadata(pathname: string) {
     ?? "Pomaika'i Co — the all-in-one ecosystem for founders ready to scale with strategy, systems, and support. Built in Hawai'i.";
   const shareDescription = page?.description
     ?? `The all-in-one ecosystem for founders. ${BRAND_NAMES}.`;
-  const canonical = HOLDING_ORIGIN + (page?.to ?? "/");
+  const pagePath = page?.to ?? "/";
+  const canonical = HOLDING_ORIGIN + pagePath;
   const image = page?.image ?? DEFAULT_IMAGE;
 
   return {
@@ -74,16 +75,16 @@ export function holdingMetadata(pathname: string) {
       "og:title": title,
       "og:description": shareDescription,
       "og:type": "website",
-      "og:url": canonical,
+      "og:url": shareOrigin + pagePath,
       "og:site_name": siteName,
-      "og:image": HOLDING_ORIGIN + image.path,
+      "og:image": shareOrigin + image.path,
       "og:image:type": image.path.endsWith(".jpg") ? "image/jpeg" : "image/png",
       "og:image:width": String(image.width),
       "og:image:height": String(image.height),
       "twitter:card": "summary_large_image",
       "twitter:title": title,
       "twitter:description": shareDescription,
-      "twitter:image": HOLDING_ORIGIN + image.path,
+      "twitter:image": shareOrigin + image.path,
     },
   };
 }

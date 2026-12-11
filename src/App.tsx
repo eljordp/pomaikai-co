@@ -20,7 +20,7 @@ function RouteEffects() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 
-    const { title, canonical, meta } = holdingMetadata(pathname);
+    const { title, canonical, meta } = holdingMetadata(pathname, import.meta.env.POMAIKAI_SHARE_ORIGIN);
     document.title = title;
     const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
       ?? document.createElement("link");

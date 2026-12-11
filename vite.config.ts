@@ -1,17 +1,19 @@
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { holdingMetadata, SITE_PAGES, SYSTEM_PAGES } from "./src/data/site.ts";
+import { holdingMetadata, HOLDING_ORIGIN, SITE_PAGES, SYSTEM_PAGES } from "./src/data/site.ts";
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 }
 
 // Vercel serves these documents to link preview crawlers before React loads.
-function staticSharePages(): Plugin {
+function staticSharePages(shareOrigin: string): Plugin {
   return {
     name: "holding-share-pages",
-    apply: "build",
+    transformIndexHtml(html) {
+      return html.replaceAll("{{holdingShareOrigin}}", shareOrigin);
+    },
     generateBundle: {
       order: "post",
       handler(_options, bundle) {
@@ -25,7 +27,7 @@ function staticSharePages(): Plugin {
         }
 
         function render(pathname: string) {
-          const { title, canonical, meta } = holdingMetadata(pathname);
+          const { title, canonical, meta } = holdingMetadata(pathname, shareOrigin);
           const tags = [
             `<title>${escapeHtml(title)}</title>`,
             `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
@@ -50,21 +52,30 @@ function staticSharePages(): Plugin {
   };
 }
 
-export default defineConfig(({ command }) => ({
-  plugins: [react(), staticSharePages()],
-  define: {
-    "import.meta.env.COURSE_TRACKING_ENABLED": JSON.stringify(
-      command === "build"
-      && process.env.VERCEL_ENV === "production"
-      && process.env.VITE_LIVE_CALLS === "true",
-    ),
-  },
-  build: {
-    rolldownOptions: {
-      input: {
-        main: resolve(import.meta.dirname, "index.html"),
-        crashCourse: resolve(import.meta.dirname, "crash-course.html"),
+const REVIEW_ORIGIN = "https://pomaikai-preview.vercel.app";
+
+export default defineConfig(({ command }) => {
+  const shareOrigin = command === "build" && process.env.POMAIKAI_REVIEW_ORIGIN === REVIEW_ORIGIN
+    ? REVIEW_ORIGIN
+    : HOLDING_ORIGIN;
+
+  return {
+    plugins: [react(), staticSharePages(shareOrigin)],
+    define: {
+      "import.meta.env.POMAIKAI_SHARE_ORIGIN": JSON.stringify(shareOrigin),
+      "import.meta.env.COURSE_TRACKING_ENABLED": JSON.stringify(
+        command === "build"
+        && process.env.VERCEL_ENV === "production"
+        && process.env.VITE_LIVE_CALLS === "true",
+      ),
+    },
+    build: {
+      rolldownOptions: {
+        input: {
+          main: resolve(import.meta.dirname, "index.html"),
+          crashCourse: resolve(import.meta.dirname, "crash-course.html"),
+        },
       },
     },
-  },
-}));
+  };
+});
