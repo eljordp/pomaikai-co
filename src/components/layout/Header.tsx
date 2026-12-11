@@ -28,7 +28,7 @@ export default function Header() {
     const accessRule = accessRuleRef.current;
     if (!row || !wordmark || !nav || !accessLink || !accessRule) return;
 
-    const desktopBreakpoint = window.matchMedia("(min-width: 1280px)");
+    const desktopBreakpoint = window.matchMedia("(min-width: 1440px)");
     const measure = () => {
       const { columnGap, paddingLeft, paddingRight } = getComputedStyle(row);
       const available = row.getBoundingClientRect().width - parseFloat(paddingLeft) - parseFloat(paddingRight);
@@ -42,7 +42,7 @@ export default function Header() {
       if (fits) setOpen(false);
     };
 
-    // Intrinsic widths change when the web font loads and when the nav gaps change.
+    // Measure again when the available width or the loaded font changes.
     const observer = new ResizeObserver(measure);
     [row, wordmark, nav, accessLink].forEach((element) => observer.observe(element));
     desktopBreakpoint.addEventListener("change", measure);
@@ -78,7 +78,7 @@ export default function Header() {
         </div>
 
         <div inert={!desktopFits} className={desktopFits ? "contents" : "invisible absolute right-full top-0 flex w-max"}>
-          <nav ref={navRef} className="flex shrink-0 items-center gap-5 2xl:gap-8 whitespace-nowrap text-center text-[11px] uppercase tracking-[0.14em] text-mist">
+          <nav ref={navRef} className="flex shrink-0 items-center gap-5 whitespace-nowrap text-center text-[11px] uppercase tracking-[0.14em] text-mist">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}

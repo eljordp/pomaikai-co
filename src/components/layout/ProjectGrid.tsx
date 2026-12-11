@@ -70,7 +70,8 @@ export default function ProjectGrid({
   bare?: boolean;
   separateMobileCaption?: boolean;
 }) {
-  const desktopColumns = projects === DEFAULT_PROJECTS ? "lg:grid-cols-2" : "lg:grid-cols-3";
+  const isDefaultPortfolio = projects === DEFAULT_PROJECTS;
+  const desktopColumns = isDefaultPortfolio ? "lg:grid-cols-2" : "lg:grid-cols-3";
   const grid = (
     <div className={`grid grid-cols-1 ${desktopColumns} gap-0 border-t border-l hairline`}>
       {projects.map((project, index) => (
@@ -79,6 +80,7 @@ export default function ProjectGrid({
           project={project}
           index={index}
           separateMobileCaption={separateMobileCaption}
+          showFullScreenshot={isDefaultPortfolio && Boolean(project.image)}
         />
       ))}
     </div>
@@ -119,11 +121,14 @@ function ProjectTile({
   project,
   index,
   separateMobileCaption,
+  showFullScreenshot,
 }: {
   project: Project;
   index: number;
   separateMobileCaption: boolean;
+  showFullScreenshot: boolean;
 }) {
+  const projectNumber = String(index + 1).padStart(2, "0");
   const linkLabel = project.internal ? "Case study →" : formatDomain(project.href);
   const seedGradient = [
     "linear-gradient(135deg, #26221c 0%, #3a3229 45%, #1e1a15 100%)",
@@ -148,7 +153,9 @@ function ProjectTile({
     <>
       {/* Visual — shorter on mobile (16:10) so 9 stacked tiles don't scroll forever */}
       <div
-        className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden"
+        className={`relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden ${
+          showFullScreenshot ? "lg:aspect-[16/10]" : ""
+        }`}
         style={{ background: seedGradient }}
       >
         {/* Real screenshot when project.image is set — falls back to /og-image.png discovery,
@@ -157,25 +164,24 @@ function ProjectTile({
           src={project.image || `${project.href.replace(/\/$/, "")}/og-image.png`}
           alt={`${project.name} — case study preview`}
           loading="lazy"
-          className={`absolute inset-0 w-full h-full opacity-0 transition-transform duration-[900ms] ease-editorial ${
+          className={`peer absolute inset-0 w-full h-full opacity-0 transition-transform duration-[900ms] ease-editorial ${
             separateMobileCaption
-              ? "peer object-contain sm:object-cover sm:group-hover:scale-[1.02]"
+              ? "object-contain sm:object-cover sm:group-hover:scale-[1.02]"
               : "object-cover group-hover:scale-[1.02]"
-          }`}
+          } ${showFullScreenshot ? "lg:object-contain lg:group-hover:scale-100" : ""}`}
           onLoad={({ currentTarget }) => {
             currentTarget.style.opacity = "1";
             currentTarget.dataset.loaded = "true";
           }}
           onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
         />
-        {/* Fallback: giant number + niche + name + domain — designed as intentional content, not empty state.
-            Domain in tiny tracked type at bottom gives the tile a "real link" feel when OG images 404. */}
+        {/* Portfolio fallback copy and systems tile overlay. */}
         <div className={`absolute inset-0 flex flex-col justify-between p-6 sm:p-7 pointer-events-none ${
           separateMobileCaption ? "max-sm:peer-data-[loaded=true]:hidden" : ""
-        }`}>
+        } ${showFullScreenshot ? "lg:peer-data-[loaded=true]:hidden" : ""}`}>
           <div className="flex items-start justify-between">
             <span className="font-serif italic text-cream/70 text-5xl sm:text-6xl leading-none tracking-tighter">
-              {String(index + 1).padStart(2, "0")}
+              {projectNumber}
             </span>
           </div>
           <div>
@@ -190,6 +196,14 @@ function ProjectTile({
             </p>
           </div>
         </div>
+        {showFullScreenshot && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 left-4 hidden bg-ink/70 px-2 py-1 text-[10px] tracking-[0.28em] text-cream lg:peer-data-[loaded=true]:block"
+          >
+            {projectNumber}
+          </span>
+        )}
         {/* Grain */}
         <div className="absolute inset-0 grain pointer-events-none" />
         {/* Hover arrow */}
@@ -223,7 +237,7 @@ function ProjectTile({
             </div>
           )}
           <span className="text-[10px] uppercase tracking-[0.28em] text-mist group-hover:text-cream transition-colors duration-500 whitespace-nowrap">
-            {String(index + 1).padStart(2, "0")} →
+            {projectNumber} →
           </span>
         </div>
       </div>
