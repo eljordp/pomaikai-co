@@ -25,6 +25,8 @@ export default function SystemDetail() {
 
   // Results only render once at least one metric holds a real number (JP 10/20: no unverified figures or internal notes in public).
   const hasResults = system.results.slots.some((slot) => !["TBD", "—", ""].includes(slot.value.trim()));
+  const { liveHref } = system;
+  const liveDomain = liveHref ? new URL(liveHref).hostname : undefined;
 
   return (
     <PageTransition>
@@ -156,9 +158,11 @@ export default function SystemDetail() {
             />
             <div className="absolute inset-0 grain pointer-events-none" />
           </motion.div>
-          <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-mist">
-            {system.liveDomain}
-          </p>
+          {liveDomain ? (
+            <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-mist">
+              {liveDomain}
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -288,37 +292,39 @@ export default function SystemDetail() {
       )}
 
       {/* SEE IT LIVE — understated footer link */}
-      <section className="py-24 md:py-32 border-t hairline">
-        <div className="container-editorial">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-bone mb-6">
-                Live in production
-              </p>
-              <p className="font-serif text-cream text-3xl md:text-4xl leading-[1.05] max-w-[28ch]">
-                Want to see {system.name} running for real?
-              </p>
+      {liveHref ? (
+        <section className="py-24 md:py-32 border-t hairline">
+          <div className="container-editorial">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-bone mb-6">
+                  Live in production
+                </p>
+                <p className="font-serif text-cream text-3xl md:text-4xl leading-[1.05] max-w-[28ch]">
+                  Want to see {system.name} running for real?
+                </p>
+              </div>
+
+              <a
+                href={liveHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="group inline-flex items-center gap-3 self-start md:self-auto border hairline-strong px-6 py-4 text-[11px] uppercase tracking-[0.24em] text-cream hover:border-cream transition-colors duration-300"
+              >
+                See it live
+                <ArrowUpRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
+                />
+              </a>
             </div>
 
-            <a
-              href={system.liveHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="group inline-flex items-center gap-3 self-start md:self-auto border hairline-strong px-6 py-4 text-[11px] uppercase tracking-[0.24em] text-cream hover:border-cream transition-colors duration-300"
-            >
-              See it live
-              <ArrowUpRight
-                size={14}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-            </a>
+            <p className="mt-14 text-[10px] uppercase tracking-[0.3em] text-mist">
+              {liveDomain}
+            </p>
           </div>
-
-          <p className="mt-14 text-[10px] uppercase tracking-[0.3em] text-mist">
-            {system.liveDomain}
-          </p>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* JDLO CREDIT + BACK */}
       <section className="py-16 md:py-24 border-t hairline">

@@ -28,8 +28,7 @@ export type SystemDetail = {
   tagline: string;
   niche: string;
   image: string;
-  liveHref: string;
-  liveDomain: string;
+  liveHref?: string;
   /** Two-sentence pitch under the hero. */
   pitch: string;
   atAGlance: {
@@ -58,7 +57,6 @@ export const SYSTEMS_DATA: Record<string, SystemDetail> = {
     niche: "B2B · Real-time Translation",
     image: "/portfolio/dhl-translator.png",
     liveHref: "https://cubicship-translator.vercel.app",
-    liveDomain: "cubicship-translator.vercel.app",
     pitch:
       "A counter-side translation tool built for a DHL retail location serving a steady flow of international customers. Staff speak into it, the customer hears their language — and vice versa — without either side reaching for a phone.",
     atAGlance: {
@@ -147,8 +145,6 @@ export const SYSTEMS_DATA: Record<string, SystemDetail> = {
     tagline: "Cold outreach that closes.",
     niche: "Sales · Automation",
     image: "/portfolio/outreach-engine.png",
-    liveHref: "https://outreach-engine-pearl-pi.vercel.app",
-    liveDomain: "outreach-engine-pearl-pi.vercel.app",
     pitch:
       "A pipeline board and outreach engine built for founder-led sales. Leads land, get drafted into personalized cold outreach, move through the stages of a real deal, and never fall through the cracks between an inbox, a spreadsheet, and a memory.",
     atAGlance: {
@@ -243,7 +239,6 @@ export const SYSTEMS_DATA: Record<string, SystemDetail> = {
     niche: "Ops · AI-Powered",
     image: "/portfolio/jdlo-crm.png",
     liveHref: "https://jdlo-crm.vercel.app",
-    liveDomain: "jdlo-crm.vercel.app",
     pitch:
       "A CRM built the way a founder actually runs a business — leads, deals, tasks, and calendar in one screen, with AI weighing in on which of it matters this week. Built for JP's own freelance operation before any client asked for it.",
     atAGlance: {

@@ -51,15 +51,17 @@ function formatDomain(url: string): string {
 export default function ProjectGrid({
   projects = DEFAULT_PROJECTS,
   bare = false,
+  separateMobileCaption = false,
 }: {
   projects?: Project[];
   bare?: boolean;
+  separateMobileCaption?: boolean;
 }) {
   if (bare) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l hairline">
         {projects.map((p, i) => (
-          <ProjectTile key={p.name} project={p} index={i} />
+          <ProjectTile key={p.name} project={p} index={i} separateMobileCaption={separateMobileCaption} />
         ))}
       </div>
     );
@@ -81,7 +83,7 @@ export default function ProjectGrid({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l hairline">
           {projects.map((p, i) => (
-            <ProjectTile key={p.name} project={p} index={i} />
+            <ProjectTile key={p.name} project={p} index={i} separateMobileCaption={separateMobileCaption} />
           ))}
         </div>
 
@@ -98,7 +100,16 @@ export default function ProjectGrid({
   );
 }
 
-function ProjectTile({ project, index }: { project: Project; index: number }) {
+function ProjectTile({
+  project,
+  index,
+  separateMobileCaption,
+}: {
+  project: Project;
+  index: number;
+  separateMobileCaption: boolean;
+}) {
+  const linkLabel = project.internal ? "Case study →" : formatDomain(project.href);
   const seedGradient = [
     "linear-gradient(135deg, #26221c 0%, #3a3229 45%, #1e1a15 100%)",
     "linear-gradient(160deg, #1e1c17 0%, #33291f 50%, #1e1c17 100%)",
@@ -131,13 +142,22 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
           src={project.image || `${project.href.replace(/\/$/, "")}/og-image.png`}
           alt={`${project.name} — case study preview`}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:scale-[1.02] transition-transform duration-[900ms] ease-editorial"
-          onLoad={(e) => ((e.currentTarget as HTMLImageElement).style.opacity = "1")}
+          className={`absolute inset-0 w-full h-full opacity-0 transition-transform duration-[900ms] ease-editorial ${
+            separateMobileCaption
+              ? "peer object-contain sm:object-cover sm:group-hover:scale-[1.02]"
+              : "object-cover group-hover:scale-[1.02]"
+          }`}
+          onLoad={({ currentTarget }) => {
+            currentTarget.style.opacity = "1";
+            currentTarget.dataset.loaded = "true";
+          }}
           onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
         />
         {/* Fallback: giant number + niche + name + domain — designed as intentional content, not empty state.
             Domain in tiny tracked type at bottom gives the tile a "real link" feel when OG images 404. */}
-        <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-7 pointer-events-none">
+        <div className={`absolute inset-0 flex flex-col justify-between p-6 sm:p-7 pointer-events-none ${
+          separateMobileCaption ? "max-sm:peer-data-[loaded=true]:hidden" : ""
+        }`}>
           <div className="flex items-start justify-between">
             <span className="font-serif italic text-cream/70 text-5xl sm:text-6xl leading-none tracking-tighter">
               {String(index + 1).padStart(2, "0")}
@@ -151,38 +171,46 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
               {project.niche}
             </p>
             <p className="mt-3 text-[9px] uppercase tracking-[0.28em] text-cream/40 truncate">
-              {project.internal ? "Case study →" : formatDomain(project.href)}
+              {linkLabel}
             </p>
           </div>
         </div>
         {/* Grain */}
         <div className="absolute inset-0 grain pointer-events-none" />
-        {/* Top-right badge — links to jdlo.site when the badge is "JDLO AI" */}
-        {project.badge && (
-          <div className="absolute top-4 right-4 z-10">
-            <PillBadge href={project.badge === "JDLO AI" ? "https://jdlo.site" : undefined}>
-              {project.badge}
-            </PillBadge>
-          </div>
-        )}
         {/* Hover arrow */}
-        <div className="absolute bottom-4 right-4 z-10 w-10 h-10 border hairline-strong flex items-center justify-center bg-ink/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <div className={`absolute bottom-4 right-4 z-10 w-10 h-10 border hairline-strong items-center justify-center bg-ink/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+          separateMobileCaption ? "hidden sm:flex" : "flex"
+        }`}>
           <ArrowUpRight size={16} className="text-cream" />
         </div>
       </div>
       {/* Meta strip */}
       <div className="flex items-baseline justify-between gap-4 px-6 py-6 border-t hairline">
-        <div>
+        <div className={separateMobileCaption ? "max-sm:min-w-0" : undefined}>
           <p className="font-serif text-xl md:text-2xl text-cream leading-tight tracking-tight">
             {project.name}
           </p>
           <p className="mt-2 text-[10px] uppercase tracking-[0.28em] text-mist">
             {project.niche}
           </p>
+          {separateMobileCaption && (
+            <p className="mt-3 break-words text-[9px] uppercase tracking-[0.28em] text-mist sm:hidden">
+              {linkLabel}
+            </p>
+          )}
         </div>
-        <span className="text-[10px] uppercase tracking-[0.28em] text-mist group-hover:text-cream transition-colors duration-500 whitespace-nowrap">
-          {String(index + 1).padStart(2, "0")} →
-        </span>
+        <div className={separateMobileCaption ? "flex shrink-0 flex-col items-end gap-3 self-start sm:contents" : "contents"}>
+          {project.badge && (
+            <div className={separateMobileCaption ? "sm:absolute sm:top-4 sm:right-4 sm:z-10" : "absolute top-4 right-4 z-10"}>
+              <PillBadge href={project.badge === "JDLO AI" ? "https://jdlo.site" : undefined}>
+                {project.badge}
+              </PillBadge>
+            </div>
+          )}
+          <span className="text-[10px] uppercase tracking-[0.28em] text-mist group-hover:text-cream transition-colors duration-500 whitespace-nowrap">
+            {String(index + 1).padStart(2, "0")} →
+          </span>
+        </div>
       </div>
     </>
   );

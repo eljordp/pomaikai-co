@@ -227,7 +227,7 @@ export default function Home() {
               </h2>
             </div>
           </div>
-          <ProjectGrid bare />
+          <ProjectGrid bare separateMobileCaption />
         </div>
       </section>
 
