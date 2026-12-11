@@ -1,4 +1,5 @@
 import PageTransition from "../components/layout/PageTransition";
+import { BRANDS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import SectorQuote from "../components/layout/SectorQuote";
 import PillarList from "../components/layout/PillarList";
@@ -8,8 +9,6 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 /**
- * INSTITUTE — replaces the old /academy page.
- * Content per Malachi 2026-07-17.
  * Malachi's rough draft had a double-numbered 04 in the curriculum list.
  * Renumbered cleanly 01–11 here.
  */
@@ -27,18 +26,15 @@ const TOPICS = [
   "Finance",
 ];
 
-export default function Institute() {
+export default function University() {
   return (
     <PageTransition>
       <PageIntro
-        eyebrow="Institute"
-        title={
-          <>
-            Learn. Know. <span className="italic text-cream">Grow.</span>
-          </>
-        }
-        subtitle="Courses, workshops, templates, advisory, community. Everything necessary to support your growth."
-        image={{ src: "/headers/institute.jpg", alt: "Historic palace courtyard in black and white" }}
+        eyebrow="Learn. Know. Grow."
+        title={BRANDS.university.label}
+        subtitle={BRANDS.university.description}
+        image={{ src: BRANDS.university.image.path, alt: "Historic palace courtyard in black and white" }}
+        cta={{ href: "/crash-course", label: "Open the Crash Course" }}
       />
 
       <SectorQuote sector="institute" />
@@ -162,9 +158,9 @@ export default function Institute() {
 
       <CtaBand
         eyebrow="The Library"
-        title="Explore the Institute."
-        ctaLabel="Explore Institute"
-        href="#"
+        title={`Explore ${BRANDS.university.label}.`}
+        ctaLabel="Open the Crash Course"
+        href="/crash-course"
       />
     </PageTransition>
   );

@@ -1,4 +1,5 @@
 import PageTransition from "../components/layout/PageTransition";
+import { BRANDS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import SectorQuote from "../components/layout/SectorQuote";
 import PillarList from "../components/layout/PillarList";
@@ -6,21 +7,14 @@ import StepList from "../components/layout/StepList";
 import CtaBand from "../components/layout/CtaBand";
 import IGTile from "../components/layout/IGTile";
 
-/**
- * CAPITAL — content refresh per Malachi 2026-07-17.
- */
-export default function Capital() {
+export default function Funding() {
   return (
     <PageTransition>
       <PageIntro
-        eyebrow="Capital"
-        title={
-          <>
-            Finance. Funding. <span className="italic text-cream">Freedom.</span>
-          </>
-        }
-        subtitle="0% APR funding, business loans and LOCs, credit optimization, banking relationships, capital strategy, wealth architecture."
-        image={{ src: "/headers/capital.jpg", alt: "Formal gardens with a central fountain" }}
+        eyebrow="Finance. Funding. Freedom."
+        title={BRANDS.funding.label}
+        subtitle={BRANDS.funding.description}
+        image={{ src: BRANDS.funding.image.path, alt: "Formal gardens with a central fountain" }}
       />
 
       <SectorQuote sector="capital" />

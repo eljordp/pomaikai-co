@@ -1,4 +1,5 @@
 import PageTransition from "../components/layout/PageTransition";
+import { BRAND_NAMES, BRANDS, PARTNERSHIPS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import CtaBand from "../components/layout/CtaBand";
 import { motion } from "framer-motion";
@@ -33,7 +34,7 @@ const TIERS: Tier[] = [
       "SEO",
       "AI Integration",
       "CRM & Automations",
-      "Institute Access",
+      `${BRANDS.university.label} Access`,
     ],
   },
   {
@@ -80,7 +81,7 @@ export default function Partnerships() {
             Partnerships that <span className="italic text-cream">meet you</span> where you are.
           </>
         }
-        subtitle="Three tiers. One ecosystem. All customized."
+        subtitle={PARTNERSHIPS.description}
         video="/headers/partnerships.mp4"
       />
 
@@ -179,7 +180,7 @@ export default function Partnerships() {
                 Pōmaika&rsquo;i ecosystem.
               </p>
               <p className="mt-8 text-[10px] uppercase tracking-[0.3em] text-mist">
-                Growth · Leadership · Capital · Institute · Collective
+                {BRAND_NAMES}
               </p>
             </div>
           </div>

@@ -1,7 +1,7 @@
-/* Crash course tracking. Posts the same events the Lovable site (pomaikai.co)
-   logs, to the same data-collect function, so results from either link show
-   up together in pomaikai.co/admin under Crash Course. The key is Supabase's
-   publishable (public) key, the same one shipped in pomaikai.co's own bundle. */
+import { HOLDING_ORIGIN } from "../data/site";
+
+/* Crash course events use the existing data-collect function and Supabase's
+   publishable key. Vite enables the logger only in an opted-in production build. */
 const ENDPOINT = "https://kmxzuacruwqraszteryp.supabase.co/functions/v1/data-collect";
 const PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtteHp1YWNydXdxcmFzenRlcnlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzODE3MTEsImV4cCI6MjA4Njk1NzcxMX0.y9aKw5YNPM4-Dei8EWmkQ_wjt37k4_vx4h5KQUy4Se0";
 
@@ -15,6 +15,8 @@ function visitorId(): string {
 }
 
 export async function trackEvent(eventType: string, eventData: Record<string, unknown> = {}) {
+  if (!import.meta.env.COURSE_TRACKING_ENABLED || window.location.origin !== HOLDING_ORIGIN) return;
+
   try {
     await fetch(ENDPOINT, {
       method: "POST",

@@ -4,9 +4,10 @@ import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motio
 import {
   ArrowRight, Award, Check, ChevronDown, ChevronLeft, Clock, FileText, Lightbulb, ListChecks, Lock, Play, PlayCircle, RotateCcw, X,
 } from "lucide-react";
-const logo = "/pomaikai-logo.png";
-import { trackEvent as siteTrackEvent } from "../lib/track";
+import { trackEvent } from "../lib/track";
 import { FINAL_QUESTIONS, LESSONS, QUESTIONS, TRANSCRIPTS, type Lesson, type Question } from "../lib/crash-course";
+
+const logo = "/pomaikai-logo.png";
 
 /* Pōmaika'i Crash Course
    Six one-minute lessons. Each lesson: video, one line to remember, a short check.
@@ -14,12 +15,6 @@ import { FINAL_QUESTIONS, LESSONS, QUESTIONS, TRANSCRIPTS, type Lesson, type Que
    opens once all six lesson checks are done.
    Every answer logs through the site's existing event logger (data-collect),
    so results show up beside the rest of the site's data. No new tables. */
-
-/* Local previews never write to the live database. */
-const trackEvent: typeof siteTrackEvent = async (type, data) => {
-  if (/^(localhost|127\.|0\.0\.0\.0)/.test(window.location.hostname)) return;
-  return siteTrackEvent(type, data);
-};
 
 /* How many lessons are released. Every released lesson is open at once.
    Lower it to hold lessons back and raise it as they go out. */

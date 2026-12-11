@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -9,9 +10,10 @@ type Props = {
   image?: { src: string; alt: string };
   /** Muted looping header video (used by Partnerships). Takes precedence over image. */
   video?: string;
+  cta?: { href: string; label: string };
 };
 
-export default function PageIntro({ eyebrow, title, subtitle, image, video }: Props) {
+export default function PageIntro({ eyebrow, title, subtitle, image, video, cta }: Props) {
   const hasMedia = Boolean(video || image);
 
   const text = (
@@ -40,6 +42,15 @@ export default function PageIntro({ eyebrow, title, subtitle, image, video }: Pr
       >
         {subtitle}
       </motion.p>
+      {cta && (
+        <a
+          href={cta.href}
+          className="group mt-10 inline-flex items-center gap-3 bg-cream px-7 py-4 text-[11px] uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:bg-bone"
+        >
+          {cta.label}
+          <ArrowUpRight size={16} className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      )}
     </>
   );
 

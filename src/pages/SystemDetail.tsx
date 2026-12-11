@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PageTransition from "../components/layout/PageTransition";
 import PillBadge from "../components/layout/PillBadge";
 import { SYSTEMS_DATA } from "../data/systems";
+import { BRANDS } from "../data/site";
 
 /**
  * Editorial detail page for a JDLO-shipped system.
@@ -19,7 +20,7 @@ export default function SystemDetail() {
   const system = slug ? SYSTEMS_DATA[slug] : undefined;
 
   if (!system) {
-    return <Navigate to="/growth" replace />;
+    return <Navigate to={BRANDS.marketing.to} replace />;
   }
 
   // Results only render once at least one metric holds a real number (JP 10/20: no unverified figures or internal notes in public).
@@ -41,7 +42,7 @@ export default function SystemDetail() {
         <div className="container-editorial relative">
           {/* Back link */}
           <Link
-            to="/growth"
+            to={BRANDS.marketing.to}
             className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-mist hover:text-cream transition-colors duration-300 mb-16 md:mb-24"
           >
             <ArrowLeft size={14} />
@@ -323,7 +324,7 @@ export default function SystemDetail() {
       <section className="py-16 md:py-24 border-t hairline">
         <div className="container-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <Link
-            to="/growth"
+            to={BRANDS.marketing.to}
             className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-mist hover:text-cream transition-colors duration-300"
           >
             <ArrowLeft size={14} />

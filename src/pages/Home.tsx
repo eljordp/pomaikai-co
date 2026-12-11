@@ -7,32 +7,33 @@ import PillBadge from "../components/layout/PillBadge";
 import MetricsStrip from "../components/layout/MetricsStrip";
 import ProjectGrid from "../components/layout/ProjectGrid";
 import TestimonialsBand from "../components/layout/TestimonialsBand";
+import { BRANDS, PARTNERSHIPS } from "../data/site";
 
 type EcosystemTile = {
   index: string;
   label: string;
   meta: string;
-  href: string;
+  to: string;
 };
 
 const ECOSYSTEM: EcosystemTile[] = [
-  { index: "01", label: "Growth", meta: "Marketing · Websites · Ads · AI", href: "/growth" },
-  { index: "02", label: "Leadership", meta: "Mindset · 1:1 Coaching", href: "/leadership" },
-  { index: "03", label: "Capital", meta: "Freedom · 0% Funding · Strategy", href: "/capital" },
-  { index: "04", label: "Institute", meta: "Community · Courses · Development", href: "/institute" },
-  { index: "05", label: "Collective", meta: "Private Advisory · Inner Circle · Wealth Architecture", href: "/collective" },
-  { index: "06", label: "Partnerships", meta: "Starting at $250/mo", href: "/partnerships" },
+  { index: "01", ...BRANDS.marketing, meta: "Marketing · Websites · Ads · AI" },
+  { index: "02", ...BRANDS.coaching, meta: "Mindset · 1:1 Coaching" },
+  { index: "03", ...BRANDS.funding, meta: "Freedom · 0% Funding · Strategy" },
+  { index: "04", ...BRANDS.university, meta: "Community · Courses · Development" },
+  { index: "05", ...BRANDS.advisors, meta: "Private Advisory · Inner Circle · Wealth Architecture" },
+  { index: "06", ...PARTNERSHIPS, meta: "Starting at $250/mo" },
 ];
 
 type Chip = { label: string; to: string };
 
 const CHIPS: Chip[] = [
-  { label: "Mentally", to: "/leadership" },
-  { label: "Financially", to: "/growth" },
-  { label: "Professionally", to: "/growth" },
-  { label: "Emotionally", to: "/leadership" },
-  { label: "Educationally", to: "/growth" },
-  { label: "Spiritually", to: "/leadership" },
+  { label: "Mentally", to: BRANDS.coaching.to },
+  { label: "Financially", to: BRANDS.marketing.to },
+  { label: "Professionally", to: BRANDS.marketing.to },
+  { label: "Emotionally", to: BRANDS.coaching.to },
+  { label: "Educationally", to: BRANDS.marketing.to },
+  { label: "Spiritually", to: BRANDS.coaching.to },
 ];
 
 type Principle = { word: string; body: string };
@@ -246,7 +247,7 @@ export default function Home() {
             {ECOSYSTEM.map((c, i) => (
               <motion.a
                 key={c.label}
-                href={c.href}
+                href={c.to}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

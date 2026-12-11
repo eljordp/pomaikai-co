@@ -1,4 +1,5 @@
 import PageTransition from "../components/layout/PageTransition";
+import { ADVISORS_ORIGIN, BRANDS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import SectorQuote from "../components/layout/SectorQuote";
 import PillarList from "../components/layout/PillarList";
@@ -7,24 +8,18 @@ import CtaBand from "../components/layout/CtaBand";
 import IGTile from "../components/layout/IGTile";
 
 /**
- * LEADERSHIP — replaces the old /coaching page.
- * Content per Malachi 2026-07-17.
- *
  * NOTE: Do NOT reintroduce "ICF-Certified" copy — Malachi is still working
  * toward certification. Footer badges carry the honest "In Progress" qualifier.
  */
-export default function Leadership() {
+export default function Coaching() {
   return (
     <PageTransition>
       <PageIntro
-        eyebrow="Leadership"
-        title={
-          <>
-            Personalized <span className="italic text-cream">coaching.</span>
-          </>
-        }
-        subtitle="Group sessions, 1:1, private calls, strategic guidance."
-        image={{ src: "/headers/leadership.jpg", alt: "Open plaza with people walking toward tree-lined avenues" }}
+        eyebrow="Personalized coaching."
+        title={BRANDS.coaching.label}
+        subtitle={BRANDS.coaching.description}
+        image={{ src: BRANDS.coaching.image.path, alt: "Open plaza with people walking toward tree-lined avenues" }}
+        cta={{ href: ADVISORS_ORIGIN, label: "Visit Akamai Advisors" }}
       />
 
       <SectorQuote sector="leadership" />
@@ -122,7 +117,7 @@ export default function Leadership() {
         eyebrow="Free discovery"
         title="Ready to be the best you?"
         ctaLabel="Book Discovery Call"
-        href="mailto:info@pomaikai.co?subject=Leadership%20Discovery%20Call"
+        href="mailto:info@pomaikai.co?subject=Collective%20Coaching%20Discovery%20Call"
       />
     </PageTransition>
   );

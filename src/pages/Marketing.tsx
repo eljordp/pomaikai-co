@@ -1,4 +1,5 @@
 import PageTransition from "../components/layout/PageTransition";
+import { BRANDS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import SectorQuote from "../components/layout/SectorQuote";
 import ProjectGrid from "../components/layout/ProjectGrid";
@@ -8,7 +9,7 @@ import { motion } from "framer-motion";
 
 /**
  * AI systems JP has shipped under JDLO — live products.
- * Tiles route to internal /growth/systems/:slug detail pages (case-study
+ * Tiles route to internal /marketing/systems/:slug detail pages (case-study
  * style writeups). The live product link is inside the detail page as
  * an understated "See it live →" footer element.
  */
@@ -16,7 +17,7 @@ const SYSTEMS = [
   {
     name: "DHL Translator",
     niche: "B2B · Real-time Translation",
-    href: "/growth/systems/dhl-translator",
+    href: `${BRANDS.marketing.to}/systems/dhl-translator`,
     badge: "JDLO AI",
     image: "/portfolio/dhl-translator.png",
     internal: true,
@@ -24,7 +25,7 @@ const SYSTEMS = [
   {
     name: "Outreach Engine",
     niche: "Sales · Automation",
-    href: "/growth/systems/outreach-engine",
+    href: `${BRANDS.marketing.to}/systems/outreach-engine`,
     badge: "JDLO AI",
     image: "/portfolio/outreach-engine.png",
     internal: true,
@@ -32,29 +33,21 @@ const SYSTEMS = [
   {
     name: "JDLO CRM",
     niche: "Ops · AI-Powered",
-    href: "/growth/systems/jdlo-crm",
+    href: `${BRANDS.marketing.to}/systems/jdlo-crm`,
     badge: "JDLO AI",
     image: "/portfolio/jdlo-crm.png",
     internal: true,
   },
 ];
 
-/**
- * GROWTH — replaces the old /marketing page.
- * Content per Malachi 2026-07-17.
- */
-export default function Growth() {
+export default function Marketing() {
   return (
     <PageTransition>
       <PageIntro
-        eyebrow="Growth"
-        title={
-          <>
-            Marketing that <span className="italic text-cream">compounds.</span>
-          </>
-        }
-        subtitle="Websites, SEO, Content, Ads, AI, Lead Gen, and more. All the essentials."
-        image={{ src: "/headers/growth.jpg", alt: "Taro fields beneath the Ko'olau mountains" }}
+        eyebrow="Marketing that compounds."
+        title={BRANDS.marketing.label}
+        subtitle={BRANDS.marketing.description}
+        image={{ src: BRANDS.marketing.image.path, alt: "Taro fields beneath the Ko'olau mountains" }}
       />
 
       <SectorQuote sector="growth" />
@@ -232,7 +225,7 @@ export default function Growth() {
         eyebrow="Ready to grow?"
         title="Let's build your next site."
         ctaLabel="Start a project"
-        href="mailto:info@pomaikai.co?subject=Growth%20Project"
+        href="mailto:info@pomaikai.co?subject=Maikai%20Marketing%20Project"
       />
     </PageTransition>
   );

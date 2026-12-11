@@ -1,25 +1,19 @@
 import PageTransition from "../components/layout/PageTransition";
+import { ADVISORS_ORIGIN, BRANDS } from "../data/site";
 import PageIntro from "../components/layout/PageIntro";
 import SectorQuote from "../components/layout/SectorQuote";
 import PillarList from "../components/layout/PillarList";
 import CtaBand from "../components/layout/CtaBand";
 
-/**
- * COLLECTIVE — replaces the old /partners page.
- * Content per Malachi 2026-07-17.
- */
-export default function Collective() {
+export default function Advisors() {
   return (
     <PageTransition>
       <PageIntro
-        eyebrow="Collective"
-        title={
-          <>
-            <span className="italic text-cream">Inner Circle.</span>
-          </>
-        }
-        subtitle="Private advisory. Strategic partnerships. Deal flow. Investment opportunities. Immeasurable growth. Wealth architecture."
-        image={{ src: "/headers/collective.jpg", alt: "Riverfront promenade with a boat passing historic buildings" }}
+        eyebrow="Inner Circle."
+        title={BRANDS.advisors.label}
+        subtitle={BRANDS.advisors.description}
+        image={{ src: BRANDS.advisors.image.path, alt: "Riverfront promenade with a boat passing historic buildings" }}
+        cta={{ href: ADVISORS_ORIGIN, label: "Visit Akamai Advisors" }}
       />
 
       <SectorQuote sector="collective" />

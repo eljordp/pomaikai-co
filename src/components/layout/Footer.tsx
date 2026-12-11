@@ -2,15 +2,7 @@ import { Link } from "react-router-dom";
 import Wordmark from "../marks/Wordmark";
 import { Instagram, Youtube, Linkedin, Facebook, Twitter, ArrowUpRight } from "lucide-react";
 import PillBadge from "./PillBadge";
-
-const ECOSYSTEM = [
-  { to: "/growth", label: "Growth" },
-  { to: "/leadership", label: "Leadership" },
-  { to: "/capital", label: "Capital" },
-  { to: "/institute", label: "Institute" },
-  { to: "/collective", label: "Collective" },
-  { to: "/partnerships", label: "Partnerships" },
-];
+import { BRAND_NAMES, SITE_PAGES } from "../../data/site";
 
 const SOCIALS: Array<{ label: string; href: string; Icon: typeof Instagram }> = [
   { label: "Instagram", href: "#", Icon: Instagram },
@@ -37,7 +29,7 @@ export default function Footer() {
                 <span className="italic text-cream">One membership.</span>
               </p>
               <p className="mt-6 text-mist text-base md:text-lg max-w-[52ch]">
-                Growth · Leadership · Capital · Institute · Collective. All included.
+                {BRAND_NAMES}. All included.
               </p>
             </div>
             <div className="md:col-span-5 md:text-right">
@@ -70,7 +62,7 @@ export default function Footer() {
               Ecosystem
             </p>
             <ul className="space-y-3.5">
-              {ECOSYSTEM.map((l) => (
+              {SITE_PAGES.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}

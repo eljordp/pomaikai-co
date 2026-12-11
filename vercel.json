@@ -1,4 +1,5 @@
 {
+  "bulkRedirectsPath": "redirects.csv",
   "headers": [
     {
       "source": "/crash-course/:path*",
@@ -7,11 +8,17 @@
     {
       "source": "/crash-course/",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/crash-course.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
   "rewrites": [
-    { "source": "/crash-course", "destination": "/crash-course.html" },
-    { "source": "/crash-course/", "destination": "/crash-course.html" },
+    { "source": "/:page(marketing|coaching|funding|university|advisors|partnerships|crash-course)", "destination": "/:page.html" },
+    { "source": "/:page(marketing|coaching|funding|university|advisors|partnerships|crash-course)/", "destination": "/:page.html" },
+    { "source": "/marketing/systems/:slug", "destination": "/marketing/systems/:slug.html" },
+    { "source": "/marketing/systems/:slug/", "destination": "/marketing/systems/:slug.html" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }

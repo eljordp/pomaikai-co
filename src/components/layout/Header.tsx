@@ -2,15 +2,11 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Wordmark from "../marks/Wordmark";
+import { SITE_PAGES } from "../../data/site";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/growth", label: "Growth" },
-  { to: "/leadership", label: "Leadership" },
-  { to: "/capital", label: "Capital" },
-  { to: "/institute", label: "Institute" },
-  { to: "/collective", label: "Collective" },
-  { to: "/partnerships", label: "Partnerships" },
+  ...SITE_PAGES,
 ];
 
 export default function Header() {
@@ -37,10 +33,10 @@ export default function Header() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="container-editorial flex items-center justify-between py-4 md:py-5">
+      <div className="container-editorial flex items-center justify-between gap-6 py-4 md:py-5">
         <Wordmark size="sm" />
 
-        <nav className="hidden lg:flex items-center gap-9 text-[11px] uppercase tracking-[0.22em] text-mist">
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-8 text-center text-[11px] uppercase tracking-[0.14em] text-mist">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -66,7 +62,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block shrink-0">
           <a
             href="mailto:info@pomaikai.co?subject=Partnership%20Request"
             className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-cream border hairline-strong hover:border-cream hover:bg-cream hover:text-ink px-5 py-2.5 transition-all duration-300"
@@ -78,7 +74,9 @@ export default function Header() {
 
         <button
           aria-label="Menu"
-          className="lg:hidden text-cream"
+          className="xl:hidden text-cream"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((s) => !s)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -87,8 +85,10 @@ export default function Header() {
 
       {/* Mobile drawer */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-500 ease-editorial bg-ink border-t hairline ${
-          open ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+        id="mobile-menu"
+        inert={!open}
+        className={`xl:hidden overflow-hidden transition-all duration-500 ease-editorial bg-ink border-t hairline ${
+          open ? "max-h-[calc(100dvh-4.5rem)] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="container-editorial py-10 flex flex-col gap-6">

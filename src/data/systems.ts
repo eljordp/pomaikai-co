@@ -1,5 +1,5 @@
 /**
- * Systems data — powers the /growth/systems/:slug detail pages.
+ * Systems data — powers the /marketing/systems/:slug detail pages.
  *
  * GROUND RULE: No fabricated metrics. Any numeric result JP has not verified
  * is left as "—" (em dash) or "TBD". The RESULT ARC is described in plain

@@ -13,7 +13,7 @@ type Project = {
   image?: string;
   /**
    * When true, tile routes internally via React Router <Link> instead of
-   * opening the href in a new tab. Used for /growth/systems/:slug detail
+   * opening the href in a new tab. Used for /marketing/systems/:slug detail
    * pages so we own the click before handing off to the live product.
    */
   internal?: boolean;
@@ -45,7 +45,7 @@ function formatDomain(url: string): string {
 
 /**
  * When `bare` is true, renders only the tile grid — no section wrapper,
- * eyebrow, heading, or footer text. Growth page uses this so it can supply
+ * eyebrow, heading, or footer text. The marketing page uses this so it can supply
  * its own editorial framing above the grid.
  */
 export default function ProjectGrid({
